@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eLogistics-X</title>
+<meta name="claude:search" content="A dark, visual submission site for eLogistics-X, an e-truck charging ecosystem concept built by students for a challenge. It opens by mapping a digital layer (one booking platform with a mobile app and a control tower) and physical infrastructure (modular highway chargers, a solar logistics hub) to the two halves of the chicken-and-egg problem. Then it follows a truck from Hamburg to Munich across a schematic road map through each product, shows a partner map with five clickable partner groups led by Schwarz Group, five responsible-leadership principles with a flywheel and two defined success measures, and ends with a simple summary diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050c1a;--bg2:#081327;--pan:#0b1830;--pan2:#0f1f3b;--line:#1b2d4b;--ink:#e9f0f8;--mut:#95a7be;--g:#2bff9a;--gd:#19c37a;--b:#6f8cff;--amb:#ffb547;--red:#ff5a5f;--gut:96px}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body.noscroll{overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg text{font-family:Inter,system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.nav{position:sticky;top:0;z-index:30;background:rgba(5,12,26,.94);border-bottom:1px solid var(--line)}
+.nin{max-width:1320px;margin:auto;display:flex;align-items:center;gap:16px;padding:4px max(16px,4vw)}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px "Inter Tight",Inter,sans-serif;text-decoration:none;white-space:nowrap;min-height:48px;flex:none}
+.brand svg{width:30px;height:30px;flex:none}
+.ms{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.ms::-webkit-scrollbar{display:none}
+.ms a{flex:none;display:flex;align-items:center;text-decoration:none;padding:0 14px;border-radius:999px;font-size:15px;color:var(--mut);min-height:42px;white-space:nowrap}
+.ms a:hover{color:var(--ink)}
+.ms a.on{background:var(--pan2);color:var(--ink)}
+.pnav{position:absolute;left:0;right:0;top:100%;background:rgba(8,19,39,.96);border-bottom:1px solid var(--line);display:flex;justify-content:center;align-items:center;padding:4px 16px;transform:translateY(-6px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.nav.inprod .pnav{opacity:1;transform:none;pointer-events:auto}
+.pnav a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:4px 10px;border-radius:999px;font-size:14px;color:var(--mut);min-height:40px;white-space:nowrap}
+.pnav b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-size:12px;background:var(--bg);transition:background .3s,border-color .3s,color .3s}
+.pnav .sep{width:24px;height:2px;background:var(--line);flex:none}
+.pnav a.dn b{background:var(--gd);border-color:var(--gd);color:#04220f}
+.pnav a.on{color:var(--ink)}
+.pnav a.on b{background:var(--g);border-color:var(--g);color:#04220f}
+.bar{height:3px;background:var(--bg2)}.bar i{display:block;height:100%;width:0;background:var(--g)}
+@media(max-width:640px){.brand span{display:none}.ms a{padding:0 10px;font-size:14px}.pnav a span{display:none}.pnav a.on span{display:inline}}
+
+/* shared */
+.band{padding:clamp(64px,8vw,112px) max(16px,5vw)}
+.band.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:auto}
+.kick{font-size:15px;font-weight:600;color:var(--g);margin:0 0 12px}
+h2{font-size:clamp(30px,3.8vw,46px);max-width:22em}
+.ic{width:44px;height:44px;border-radius:13px;background:var(--pan);border:1px solid var(--line);display:grid;place-items:center;color:var(--g);flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.b{color:#8fa6ff}.ic.a{color:var(--amb)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.2;padding:7px 13px;border-radius:999px;background:var(--pan);border:1px solid var(--line);white-space:nowrap}
+.chip.g{border-color:rgba(43,255,154,.5);color:var(--g)}
+.lay-g,.lay-b{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.lay-g{background:var(--g);color:#04220f}.lay-b{background:var(--b);color:#050c1a}
+.xd{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#ffd08a;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.fut{font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#ffd08a;background:rgba(255,181,71,.15);border-radius:999px;padding:1px 6px;vertical-align:1px}
+.fine{font-size:13px;color:var(--mut);margin:10px 0 0}
+
+.flow{stroke-dasharray:10 12;animation:fl 1.1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.pulse{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{opacity:.3}}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 2.4s ease-out infinite}
+@keyframes rg{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.steam{animation:sm 3s ease-in-out infinite}
+.steam+.steam{animation-delay:1.2s}
+@keyframes sm{0%{opacity:0;transform:translateY(8px)}50%{opacity:.85}100%{opacity:0;transform:translateY(-14px)}}
+.pal{animation:pl 2.6s linear infinite}
+.pal.b{animation-delay:1.3s}
+@keyframes pl{0%{transform:translateY(0);opacity:0}15%,80%{opacity:1}100%{transform:translateY(-78px);opacity:0}}
+.swap{animation:sw 6s ease-in-out infinite}
+@keyframes sw{0%,20%{transform:translateY(0)}45%,65%{transform:translateY(40px)}90%,100%{transform:translateY(0)}}
+
+/* opener: what we build (left) mapped to what it solves (right) */
+.hin{max-width:1240px;margin:auto}
+.phead{padding:clamp(48px,6vw,84px) max(16px,5vw) 0}
+.phead h1{font-size:clamp(32px,3.9vw,52px);max-width:22em;line-height:1.1}
+.phead h1 span{color:var(--g)}
+.smap{display:grid;grid-template-columns:minmax(0,1.2fr) 64px minmax(0,1fr);grid-template-areas:"dl a1 s1" "pi a2 s2" "res res res";gap:18px 0;margin-top:40px;align-items:stretch}
+.smap .dl{grid-area:dl}.smap .pi{grid-area:pi}.smap .a1{grid-area:a1}.smap .a2{grid-area:a2}.smap .s1{grid-area:s1}.smap .s2{grid-area:s2}.smap .res{grid-area:res}
+.lyr{border-radius:24px;padding:22px 24px;border:1px solid}
+.lyr.g{border-color:rgba(43,255,154,.4);background:rgba(43,255,154,.04)}
+.lyr.b{border-color:rgba(111,140,255,.45);background:rgba(111,140,255,.05)}
+.lyr ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lyr li.full{grid-column:1/-1}
+.lyr a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 16px 12px 12px;min-height:68px;height:100%}
+.lyr a:hover{border-color:var(--g)}
+.lyr a b{display:block;font-size:17px;line-height:1.2}
+.lyr a div>span{font-size:13.5px;color:var(--mut)}
+.lyr a .sn{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#04220f;font-size:13px;font-weight:700;flex:none}
+.lyr.b .sn{background:var(--b);color:#050c1a}
+.lyr li.fu a{border-style:dashed;border-color:rgba(255,181,71,.5)}
+.sar{display:grid;place-items:center}
+.sar svg{width:52px;height:24px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sar.g svg{stroke:var(--g)}.sar.b svg{stroke:var(--b)}
+.slv{border-radius:24px;padding:22px 26px;background:var(--pan);border:1px solid var(--line);border-left:5px solid;display:flex;flex-direction:column;justify-content:center}
+.slv.g{border-left-color:var(--g)}.slv.b{border-left-color:var(--b)}
+.slv .sk{font:700 clamp(22px,2.2vw,28px)/1.1 "Inter Tight",Inter,sans-serif}
+.slv.g .sk{color:var(--g)}.slv.b .sk{color:#a9b8ff}
+.slv .pq{margin:12px 0 0;font-size:15px;color:var(--mut);line-height:1.4}
+.slv .pq i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid #2a4166;border-radius:999px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.slv .sv{margin:10px 0 0;font-size:18px;font-weight:600;line-height:1.35}
+.res{margin:6px 0 0;text-align:center;background:var(--pan2);border:1px solid rgba(43,255,154,.4);border-radius:999px;padding:14px 22px;font-size:17px}
+.res b{color:var(--g)}
+@media(max-width:1000px){
+.smap{grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:10px}
+.smap>*{grid-area:auto!important}
+.sar svg{transform:rotate(90deg)}
+.smap .pi{margin-top:18px}
+.res{border-radius:18px}
+}
+@media(max-width:560px){.lyr ul{grid-template-columns:minmax(0,1fr)}.lyr,.slv{padding:18px}}
+
+/* journey road */
+#journey{position:relative}
+#road,#rmap{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+#rLab text{font-family:Inter,system-ui,sans-serif}
+.cap{position:relative;text-align:center;padding:40px 16px 90px}
+.cap.end{padding:110px 16px 64px}
+.cap .pin{display:grid}.cap .in{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:10px 22px 10px 10px;text-align:left;max-width:640px}
+.pin{flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#04220f}
+.pin svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap b{display:block;font-size:16px}.cap .in>div>span{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.stop{position:relative;padding:140px var(--gut) 140px clamp(16px,4vw,56px)}
+.stop[data-side=l]{padding-left:var(--gut);padding-right:clamp(16px,4vw,56px)}
+.stop.alt{background:var(--bg2)}
+.stop .in{position:relative;z-index:2;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.stop[data-side=l] .in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.stop[data-side=l] .txt{order:-1}
+.stop.wide .in{display:block}
+.txt h2,.whead h2{font-size:clamp(30px,3.4vw,44px);display:flex;align-items:center;gap:14px}
+.txt h2{margin-bottom:26px}
+.num{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--g);color:#04220f;font-size:20px}
+.num.b{background:var(--b);color:#050c1a}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hl li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:16px;line-height:1.3}
+.hl.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hl.row li{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:8px 16px 8px 8px}
+.hl li.fu .ic{border-style:dashed;border-color:rgba(255,181,71,.6);color:var(--amb)}
+.tip{position:relative}
+.tip button{border:1px solid var(--line);background:var(--bg);color:var(--mut);width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:700;cursor:help;flex:none}
+.tip [role=tooltip]{position:absolute;right:-8px;bottom:calc(100% + 8px);width:min(260px,80vw);background:#0f1f3b;border:1px solid #2a4166;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:400;color:var(--ink);line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.tip:hover [role=tooltip],.tip:focus-within [role=tooltip]{opacity:1}
+.vis{margin:0}
+.ill{position:relative;container-type:inline-size;border-radius:22px;overflow:hidden;background:#0a1529;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px var(--line)}
+.ill>svg{display:block;width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* smart cockpit: phone + tower */
+.aud{display:grid;grid-template-columns:300px 72px minmax(0,1fr);margin-top:28px;gap:0 14px}
+.aud span{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-radius:999px;padding:6px 14px 6px 8px;background:var(--pan);border:1px solid rgba(43,255,154,.45)}
+.aud span:last-child{grid-column:3}
+.aud svg{width:20px;height:20px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cock{display:grid;grid-template-columns:300px 72px minmax(0,1fr);gap:0 14px;align-items:center;margin-top:12px}
+.lnk{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--g)}
+.lnk svg{width:72px;height:40px;overflow:visible}
+.lnk small{font-size:11px;color:var(--mut);text-align:center;line-height:1.25}
+.phone{width:300px;height:620px;border-radius:46px;background:#111b2c;border:2px solid #2f405a;padding:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),inset 0 0 0 2px #0a111d;position:relative}
+.pscr{width:100%;height:100%;border-radius:36px;background:#050b16;overflow:hidden;display:flex;flex-direction:column;position:relative;font-size:12px;line-height:1.3}
+.pscr::before{content:"";position:absolute;left:50%;top:8px;width:84px;height:22px;margin-left:-42px;background:#000;border-radius:12px;z-index:4}
+.psb{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 4px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;height:34px}
+.psb svg{width:34px;height:12px}
+.pap{display:flex;align-items:center;gap:8px;padding:6px 14px 8px}
+.plogo{width:30px;height:30px;border-radius:9px;background:var(--g);display:grid;place-items:center;flex:none}
+.plogo svg{width:18px;height:18px}
+.pap b{display:block;font-size:13px}.pap span{display:block;font-size:10.5px;color:var(--mut)}
+.pap .xd{margin-left:auto;font-size:8.5px;padding:2px 5px}
+.pmap{position:relative;height:250px;margin:0 10px;border-radius:16px;overflow:hidden;background:#07111f;border:1px solid #13243b}
+.pmap>svg{display:block;width:100%;height:100%}
+.pmap.done>svg{visibility:hidden}
+.phKs,.phGo,.phHub{color:var(--g)}
+.phKs.off{opacity:.25}.phGo.off{opacity:0}
+.toast{position:absolute;left:7px;right:7px;top:7px;background:rgba(15,28,50,.97);border:1px solid #2a4166;border-radius:14px;padding:9px 10px;display:flex;gap:9px;box-shadow:0 10px 24px rgba(0,0,0,.5);z-index:3}
+.toast[hidden]{display:none}.toast.pop{animation:tin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{transform:translateY(-130%);opacity:0}}
+.ti{width:28px;height:28px;border-radius:8px;background:#123a2a;color:var(--g);display:grid;place-items:center;flex:none}
+.toast.red .ti{background:#3a1418;color:#ff8a8d}.toast.amb .ti{background:#3a2a10;color:var(--amb)}
+.ti svg,.toast em svg,.ni svg,.pqa svg,.plm svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ti svg{width:16px;height:16px}
+.toast b{display:block;font-size:12px;line-height:1.25}
+.toast div>span{display:block;font-size:11px;color:#b5c4d6;margin-top:2px}
+.toast button{margin-top:7px;background:var(--g);color:#04220f;border:0;border-radius:999px;min-height:32px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer}
+.toast em{display:flex;align-items:center;gap:5px;font-style:normal;font-weight:700;color:var(--g);margin-top:6px;font-size:11.5px}
+.toast em svg{width:13px;height:13px}
+.plm{position:absolute;inset:0;padding:10px 12px;background:#07111f;font-size:11.5px}
+.plm .dh{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.plm .dh>svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--g);color:#04220f;stroke:#04220f;flex:none}
+.plm .dh b{display:block;font-size:14px}.plm .dh span{color:var(--mut)}
+.plm small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+.plm ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.plm li{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:6px;align-items:center;background:#0c1a2c;border-radius:8px;padding:4px 7px}
+.plm li>svg{width:14px;height:14px;color:#8fa6ff}
+.plm li span{color:var(--mut);font-variant-numeric:tabular-nums}
+.plm li em{font-style:normal;color:var(--g);font-weight:700;display:flex;align-items:center;gap:2px}
+.plm li em svg{width:11px;height:11px}
+.rate{display:flex;justify-content:space-between;margin-top:7px;color:var(--mut)}.rate span:last-child{color:var(--amb);letter-spacing:2px}
+.prog2{padding:10px 16px 2px}
+.ptrack{position:relative;height:6px;background:#1a2b45;border-radius:6px}
+.ptrack>i{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:6px;width:0}
+.pd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#050b16;border:2px solid var(--g);transition:opacity .3s}
+.pd.hub{border-radius:3px}
+.pd.ks{border-color:var(--amb)}.pd.ks.off{opacity:.2}
+.plab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:5px}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px 0}
+.pst>div{background:#0c1828;border:1px solid #142640;border-radius:12px;padding:7px 8px}
+.pst small{display:block;font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst b{display:block;font:700 15px/1.2 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.pst span{display:block;font-size:9.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst span.warn{color:#ff8a8d}
+.sbb{display:block;height:4px;background:#1a2b45;border-radius:4px;margin:3px 0 2px;overflow:hidden}.sbb i{display:block;height:100%;background:var(--g)}
+.pnext{margin:8px 10px 0;background:#0c1828;border:1px solid #142640;border-radius:14px;padding:9px 10px;display:flex;gap:10px;align-items:center;min-height:64px}
+.ni{width:38px;height:38px;border-radius:50%;background:#13263c;color:var(--g);display:grid;place-items:center;flex:none}
+.ni.on{background:var(--g);color:#04220f}
+.ni svg{width:19px;height:19px}
+.pnext small{display:block;font-size:10px;color:var(--mut)}
+.pnext b{display:block;font-size:13.5px}
+.pnext div>span{display:block;font-size:10.5px;color:#b5c4d6}
+.pnext i.chg{font-style:normal;font-size:9px;font-weight:700;text-transform:uppercase;color:#04220f;background:var(--amb);border-radius:999px;padding:0 5px;margin-left:4px}
+.pqa{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 8px 16px;border-top:1px solid #12223a}
+.pqa span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:#b5c4d6;text-align:center;line-height:1.15}
+.pqa span i{width:36px;height:36px;border-radius:50%;background:#13263c;display:grid;place-items:center;color:var(--g)}
+.pqa svg{width:17px;height:17px}
+
+.tower{background:#040a14;border:1px solid #24395a;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.tbar{display:flex;align-items:center;gap:12px;padding:9px 14px;background:#0a1424;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.tdots{display:flex;gap:5px}.tdots i{width:9px;height:9px;border-radius:50%;background:#24395a}
+.tbar b{font-size:14px}.tbar .org{color:var(--mut)}
+.tbar .xd{margin-left:auto}
+.live{color:var(--g);display:inline-flex;align-items:center;gap:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);animation:pu 1.4s infinite}
+.tbody{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:10px;padding:10px}
+.tmap{position:relative;background:radial-gradient(ellipse at 50% 40%,#0d1f40,#060e1d 70%);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px}
+.tmap svg{width:100%;height:auto;max-height:380px;display:block}
+.tml{position:absolute;left:10px;top:8px;font-size:11px;color:var(--mut);background:rgba(5,12,26,.85);border-radius:8px;padding:3px 8px}
+.tml b{color:var(--ink)}
+.tside{display:grid;gap:10px;align-content:start}
+.tpanel{background:#0a1526;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tpanel h4{margin:0 0 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.br{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,24px);gap:4px;align-items:center;margin-bottom:4px}
+.bn{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br i{height:20px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;transition:background .4s,color .4s}
+.br i.av{border:1.5px solid #2a4166}
+.br i.ch{background:var(--g);color:#04220f}
+.br i.rs{background:var(--b);color:#050c1a}
+.br i.ft{background:var(--red);color:#1a0306}
+.br i.trk{box-shadow:0 0 0 2px #050c1a,0 0 0 4px #fff}
+.blg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut);margin-top:8px}
+.blg span{display:inline-flex;align-items:center;gap:5px}
+.blg i{width:16px;height:14px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:700}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:grid;grid-template-columns:40px 84px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;padding:5px 0;border-top:1px solid #13223a}
+.alerts li:first-child{border-top:0}
+.alerts time{color:var(--mut);font-variant-numeric:tabular-nums}
+.alerts .tx{color:#b5c4d6;line-height:1.3}
+.alerts li.me .tx{color:#fff}
+.alerts li.new{animation:aln .6s ease-out}
+@keyframes aln{from{opacity:0;transform:translateX(16px);background:rgba(43,255,154,.15)}}
+.ty{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;text-align:center;white-space:nowrap}
+.ty.ft{background:rgba(255,90,95,.2);color:#ff8a8d}.ty.bk{background:rgba(111,140,255,.2);color:#aebcff}.ty.dl{background:rgba(255,181,71,.2);color:#ffd08a}.ty.ch{background:rgba(43,255,154,.16);color:var(--g)}.ty.mt{background:rgba(255,181,71,.2);color:#ffd08a}.ty.ok{background:rgba(43,255,154,.16);color:var(--g)}
+.tkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+.tkpi div{background:#0a1526;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tkpi small{display:block;font-size:10.5px;color:var(--mut)}
+.tkpi b{display:block;font:700 20px/1.2 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;border-radius:6px}
+.tkpi b.tick{animation:tk 1.2s ease-out}
+@keyframes tk{from{color:var(--g);background:rgba(43,255,154,.18)}}
+.tkpi span{font-size:10px;color:var(--mut)}
+.tfoot{font-size:11px;color:var(--mut);padding:0 14px 10px;margin:0}
+.sync{display:flex;justify-content:center;margin-top:14px}
+
+/* walkthrough controls */
+.wt{margin-top:18px;background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:14px}
+.wth{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.wth b{font-size:15px}
+.wsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wsteps button{width:100%;min-height:58px;display:flex;align-items:center;gap:8px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:600;line-height:1.2;color:var(--mut)}
+.wsteps button:hover{border-color:#36507a;color:var(--ink)}
+.wsteps b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--pan2);color:var(--ink);font-size:12px}
+.wsteps button.dn b{background:var(--gd);color:#04220f}
+.wsteps button.on{border-color:var(--g);background:#0c2036;color:var(--ink)}
+.wsteps button.on b{background:var(--g);color:#04220f}
+.wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.wctl button{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.wctl button:disabled{opacity:.4;cursor:default}
+.wctl button.pri{background:var(--g);border-color:var(--g);color:#04220f;min-width:110px}
+.wctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wctl input{flex:1 1 160px;accent-color:var(--g);min-height:44px}
+.wctl time{font-variant-numeric:tabular-nums;font-weight:700;min-width:48px}
+
+/* charging + hub overlays */
+.cd{position:absolute;left:3%;top:5%;display:flex;gap:1.4cqw;align-items:center;background:rgba(6,14,30,.94);border:1px solid var(--line);border-radius:1.4cqw;padding:1.2cqw 2cqw 1.2cqw 1.2cqw;font-size:1.6cqw;line-height:1.3}
+.cd svg{width:9cqw;height:9cqw;transform:rotate(-90deg);flex:none}
+.cd b{font-weight:600;color:var(--mut);font-size:1.4cqw;display:block}
+.cd strong{display:block;font:700 3.8cqw/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;margin:.2cqw 0 .5cqw}
+.cd span{display:block}
+.cd em{font-style:normal;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
+.cd .st{color:var(--mut);font-size:1.4cqw}
+.lng{position:absolute;right:3%;bottom:4%;background:rgba(6,14,30,.94);border:1px solid var(--line);border-radius:1.2cqw;padding:1.1cqw 1.6cqw;font-size:1.6cqw;line-height:1.35}
+.lng b{display:block;font-size:1.7cqw}
+.lng span{display:block;color:var(--g);font-weight:600}
+.cfg{margin-top:16px;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.cfh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cfh b{font-size:16px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;font-weight:600;min-width:54px;min-height:44px;border-radius:999px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--g);color:#04220f}
+#plan{width:100%;height:auto;display:block}
+.prog{position:absolute;left:3%;top:14%;width:31%;background:rgba(6,14,30,.95);border:1px solid var(--line);border-radius:1.4cqw;padding:1.3cqw 1.6cqw;font-size:1.5cqw;line-height:1.3}
+.ph{display:flex;justify-content:space-between;gap:1cqw}
+.ph b{font-weight:600}
+.ph span{font-variant-numeric:tabular-nums;color:var(--mut)}
+.pb{height:1cqw;border-radius:1cqw;background:#1a2b45;margin:.5cqw 0 1.1cqw;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--b)}
+.pb.g i{background:var(--g)}
+.prog p{margin:0;color:var(--g);font-weight:600}
+
+/* partners */
+.pwrap{position:relative;margin-top:34px}
+#pwire{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lead{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:18px;background:var(--pan2);border:2px solid rgba(43,255,154,.55);border-radius:22px;padding:14px 22px;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.lead:hover,.lead.on{border-color:var(--g)}
+.lead>b{font:700 30px/1 "Inter Tight",Inter,sans-serif}
+.lead .ln{font-size:20px;font-weight:700;line-height:1.2}
+.lead .ln small{display:block;font-size:14px;font-weight:500;color:var(--g)}
+.lch{display:flex;gap:10px;margin-left:auto}
+.lch i{font-style:normal;font-size:14px;line-height:1.25;background:rgba(255,255,255,.04);border:1px solid #2a4166;border-radius:12px;padding:7px 12px}
+.lch u{display:block;text-decoration:none;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);font-weight:700;margin-bottom:2px}
+.pic{width:44px;height:44px;border-radius:50%;background:rgba(43,255,154,.1);color:var(--g);display:grid;place-items:center;flex:none}
+.pic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pm{width:34px;height:34px;border-radius:50%;border:2px solid #3a5070;color:var(--mut);display:grid;place-items:center;font-size:22px;line-height:1;flex:none;transition:all .2s}
+.pgrid{position:relative;z-index:1;display:grid;grid-template-columns:118px repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto auto auto auto;column-gap:12px;margin-top:44px}
+.pband{grid-column:1/-1;border-radius:12px;background:rgba(149,167,190,.07)}
+.pband.w{background:rgba(43,255,154,.07)}.pband.t{background:rgba(111,140,255,.1)}
+.rl{grid-column:1;align-self:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 8px 0 14px;line-height:1.3}
+.rl.w{color:var(--g)}.rl.t{color:#a9b8ff}
+.pc{grid-row:1/7;display:grid;grid-template-rows:subgrid;position:relative;border:1.5px solid var(--line);border-radius:20px;padding:0 14px;transition:border-color .2s,transform .2s}
+.pc:hover,.pc.on{border-color:var(--g);transform:translateY(-3px)}
+.pc:hover .pm,.pc.on .pm{border-color:var(--g);color:var(--g)}
+.pc.on .pm{background:var(--g);color:#04220f}
+.ph0{padding:14px 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.ph0 .pic{justify-self:end}
+.ph0 h3{grid-column:1/-1;font-size:20px;line-height:1.15;min-height:2.3em}
+.pn{width:30px;height:30px;border-radius:50%;background:var(--g);color:#04220f;font-weight:700;font-size:15px;display:grid;place-items:center}
+.ps{padding:12px 0 6px}
+.ps ul{margin:0;padding-left:18px;font-size:15px;line-height:1.35}
+.ps li{margin-bottom:6px}.ps li::marker{color:var(--mut)}
+.il{display:none;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.ps.w .il{color:var(--g)}.ps.t .il{color:#a9b8ff}.ps.x .il{color:#ffd08a}
+.pband.x{background:rgba(255,181,71,.07)}.rl.x{color:#ffd08a}
+.ps.x ul{list-style:none;padding-left:0}
+.ps.x li{font-weight:600;line-height:1.3;margin-bottom:8px}
+.ps.x em.st{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7fe7b4;margin-top:2px}
+.ps.x em.st.pot{color:#ffd08a}
+.pf{display:flex;justify-content:flex-end;padding:10px 0 12px}
+.pcb{position:absolute;inset:0;border:0;background:transparent;border-radius:20px;cursor:pointer;z-index:2}
+.pnote{font-size:13px;color:var(--mut);margin-top:16px}
+.povl{position:fixed;inset:0;z-index:100;background:rgba(2,6,14,.8);display:grid;place-items:center;padding:24px 96px;opacity:0;transition:opacity .2s}
+.povl[hidden]{display:none}
+.povl.show{opacity:1}
+.pdlg{width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--pan);border:1px solid #2a4166;border-radius:24px;transform:scale(.97);transition:transform .2s}
+.povl.show .pdlg{transform:none}
+.pdh{display:flex;gap:14px;align-items:center;padding:18px 24px;background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.pdh h3{font-size:clamp(20px,2.2vw,28px);line-height:1.15;font-weight:700}
+.pdh h3 span{font-weight:500;color:var(--mut)}
+.pn.big{width:42px;height:42px;font-size:20px;flex:none}
+.px{margin-left:auto;width:48px;height:48px;border-radius:50%;border:2px solid #3a5070;background:none;font-size:28px;line-height:1;cursor:pointer;flex:none}
+.px:hover{border-color:var(--g)}
+.pdb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:20px 24px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.q b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:700}
+.q.win b{color:var(--g)}.q.risk b{color:#ff9a9d}
+.q p,.q ul{margin:0;font-size:15.5px;line-height:1.45}.q ul{padding-left:18px}.q li{margin-bottom:4px}
+.q strong,.trb strong{font-weight:700;color:#fff}
+.pt h4{margin:0 0 6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.pr{border-bottom:1px solid var(--line)}
+.pr>button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:11px 2px;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer;min-height:48px}
+.pr .pnm{flex:1}
+.pr .rs{font-size:12.5px;white-space:nowrap;font-weight:500;color:var(--mut)}
+.pr>button::after{content:"+";color:var(--mut);font-weight:400;font-size:20px;width:16px;text-align:center}
+.pr.open>button::after{content:"–"}
+.pr .dd{display:none;padding:0 2px 12px 20px;font-size:14.5px;color:#c3d0de}.pr.open .dd{display:block}.pr .dd p{margin:0 0 4px}.pr .dd b{color:var(--ink)}
+.trb{margin:0 24px 24px;background:rgba(43,255,154,.07);border:1px solid rgba(43,255,154,.5);border-radius:16px;padding:14px 22px}
+.trb b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:6px;font-weight:700}
+.trb ul{margin:0;padding-left:20px;font-size:16px;line-height:1.45}.trb li{margin-bottom:4px}
+.pnv{position:fixed;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;border:0;background:#fff;color:#0b1830;font-size:40px;line-height:1;padding-bottom:6px;cursor:pointer;z-index:101;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.pnv:hover{background:#d9ffe9}
+.pnv.p{left:22px}.pnv.n{right:22px}.pnv[hidden]{display:none}
+
+/* responsible leadership */
+#princ{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px 20px 0 0;overflow:hidden}
+#princ>li{background:var(--pan);padding:24px 22px 24px}
+#princ h3{font-size:clamp(22px,2.1vw,27px);line-height:1.12;min-height:2.3em;margin-bottom:14px;color:#fff}
+#princ ul{margin:0;padding-left:18px;font-size:16.5px;line-height:1.4;color:#c3d0de}
+#princ ul li{margin-bottom:8px}#princ ul li::marker{color:var(--g)}
+#princ strong{color:#fff;font-weight:600}
+.fdn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:34px;border-left:1px solid transparent;border-right:1px solid transparent}
+.fdn i{justify-self:center;width:2px;background:linear-gradient(var(--g),rgba(43,255,154,.2))}
+.fw{background:var(--pan2);border:1px solid #24427a;border-radius:0 0 24px 24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:24px;align-items:center;padding:22px 28px}
+#fly{width:100%;height:auto;display:block;max-height:440px}
+.fw h3{font-size:22px;margin-bottom:14px}
+#kpis{display:grid;gap:12px}
+.kc{background:var(--bg);border:1px solid rgba(43,255,154,.45);border-radius:16px;padding:16px 18px}
+.kc b{display:block;font:700 20px/1.2 "Inter Tight",Inter,sans-serif}
+.kc span{display:block;margin-top:10px;font:500 14.5px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#c3d0de}
+.kc span i{display:inline-block;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g);border:1px solid rgba(43,255,154,.5);border-radius:999px;padding:4px 8px;margin:0 8px 4px 0;font-style:normal;vertical-align:1px}
+
+/* closing */
+.closeb{background:radial-gradient(ellipse at 30% 100%,#0d2148,var(--bg) 60%);padding:clamp(64px,8vw,112px) max(16px,4vw)}
+.chead{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.chead h2{font-size:clamp(30px,3.8vw,48px);max-width:18em}
+.sumv svg{display:block;width:100%;height:auto}
+.sumv .sflow{stroke-dasharray:8 10}
+.sumv.run .sflow{animation:fl 1.4s linear infinite}
+.summ{display:none}
+.sumf{text-align:center;font-size:18px;color:var(--mut);margin:20px 0 0}
+@media(max-width:760px){
+.sumv svg{display:none}
+.summ{display:grid;gap:10px;text-align:center}
+.summ .sd{border:1px solid rgba(43,255,154,.45);background:rgba(43,255,154,.05);border-radius:20px;padding:16px}
+.summ .sd b{display:block;font:700 22px/1.2 "Inter Tight",Inter,sans-serif;color:var(--g)}
+.summ .sd span{color:var(--mut);font-size:15px}
+.summ .sc{color:var(--mut);font-size:14px}
+.summ .sc svg{display:block;margin:0 auto 4px;width:22px;height:32px;fill:none;stroke:var(--g);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.summ .sp{border:1px solid rgba(111,140,255,.5);background:rgba(111,140,255,.06);border-radius:16px;padding:14px;font-weight:700;font-size:17px}
+.summ .sp.fu{border:1.5px dashed rgba(255,181,71,.6);background:none;color:#ffd08a}
+.summ .sl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.summ .sl.g{color:var(--g)}.summ .sl.b{color:#a9b8ff}
+}
+footer{background:#030812;color:var(--mut);font-size:13px;padding:0 max(16px,5vw) 40px}
+footer div{max-width:1240px;margin:auto;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:6px}
+footer p{margin:0}
+
+@media(max-width:1180px){
+.aud,.cock{grid-template-columns:minmax(0,1fr)}
+.aud:not(.tw-aud)>span:last-child{display:none}
+.cock{justify-items:center;gap:14px}
+.cock .tower{justify-self:stretch}
+.lnk svg{transform:rotate(90deg)}
+.cock .lnk{flex-direction:row}
+.tw-aud{display:inline-flex!important;justify-self:start;margin-top:4px}
+.wsteps{display:flex;overflow-x:auto;padding-bottom:4px}
+.wsteps li{flex:0 0 150px}
+}
+@media(min-width:1181px){.tw-aud{display:none!important}}
+@media(max-width:1000px){
+.pdb,.fw{grid-template-columns:minmax(0,1fr)}
+.pgrid{grid-template-columns:minmax(0,1fr);row-gap:14px;margin-top:20px}
+.pband,.rl{display:none}
+.pc{grid-row:auto!important;grid-column:auto!important;display:block}
+.il{display:block}
+.ps{padding:8px 0}
+#pwire{display:none}
+.lead{flex-wrap:wrap}.lch{margin-left:0;flex-wrap:wrap}
+#princ{grid-template-columns:repeat(2,minmax(0,1fr))}
+#princ>li:last-child{grid-column:1/-1}
+.fdn{display:none}
+.fw{border-radius:0 0 24px 24px}
+.povl{padding:12px 12px 84px}
+.pnv{top:auto;bottom:14px;margin:0}
+.pnv.p{left:calc(50% - 72px)}.pnv.n{right:calc(50% - 72px)}
+}
+@media(max-width:860px){
+:root{--gut:50px}
+.stop,.stop[data-side=l]{padding:76px 16px 76px 50px}
+.stop .in,.stop[data-side=l] .in{grid-template-columns:minmax(0,1fr)}
+.stop .txt{order:-1}
+.cap,.cap.end{text-align:left;padding:32px 16px 56px 50px}
+.cap.end{padding-top:60px}
+.cap .in{border-radius:20px}
+.tbody{grid-template-columns:minmax(0,1fr)}
+.tkpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+#princ{grid-template-columns:minmax(0,1fr)}
+#princ h3{min-height:0}
+.qs{grid-template-columns:minmax(0,1fr)}
+.phone{transform:scale(.96);transform-origin:top center}
+.alerts li{grid-template-columns:38px minmax(0,1fr)}.alerts li .ty{grid-column:2;justify-self:start}.alerts li .tx{grid-column:2}
+.br{grid-template-columns:minmax(0,1fr) repeat(6,20px)}
+.lead>b{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tSide" viewBox="0 0 360 124">
+<ellipse cx="180" cy="114" rx="178" ry="7" fill="#000" opacity=".35"/>
+<rect x="4" y="6" width="244" height="80" rx="4" fill="#eef2f6" stroke="#9fb0c2" stroke-width="2"/>
+<rect x="4" y="70" width="244" height="16" fill="#d3dbe4"/>
+<rect x="4" y="62" width="244" height="6" fill="#2bff9a"/>
+<text x="22" y="44" font-size="19" font-weight="700" fill="#0b1f3a">eLogistics-X</text>
+<rect x="4" y="86" width="350" height="8" fill="#0a1220"/>
+<path d="M254 14h58c14 0 22 6 26 16l12 32v30h-96z" fill="#eef2f6" stroke="#9fb0c2" stroke-width="2"/>
+<path d="M300 22h12c8 0 13 4 16 11l8 21h-36z" fill="#1d3352"/>
+<path d="M305 26h7c5 0 8 2 10 6" fill="none" stroke="#6f93bf" stroke-width="3" stroke-linecap="round"/>
+<rect x="254" y="62" width="96" height="6" fill="#2bff9a"/>
+<path d="M292 30v54" stroke="#c9d3dd" stroke-width="2"/>
+<rect x="266" y="38" width="14" height="9" rx="2" fill="#2bff9a"/>
+<rect x="343" y="68" width="9" height="10" rx="2" fill="#fff6c8"/>
+<g fill="#0d141f"><circle cx="40" cy="98" r="15"/><circle cx="76" cy="98" r="15"/><circle cx="214" cy="98" r="15"/><circle cx="284" cy="98" r="15"/><circle cx="330" cy="98" r="15"/></g>
+<g fill="#7d8ea2"><circle cx="40" cy="98" r="6"/><circle cx="76" cy="98" r="6"/><circle cx="214" cy="98" r="6"/><circle cx="284" cy="98" r="6"/><circle cx="330" cy="98" r="6"/></g>
+</symbol>
+<symbol id="tTop" viewBox="0 0 44 124">
+<rect x="6" y="6" width="38" height="117" rx="5" fill="#000" opacity=".35"/>
+<rect x="3" y="2" width="38" height="84" rx="3" fill="#eef2f6" stroke="#9fb0c2" stroke-width="1.5"/>
+<path d="M3 20h38M3 38h38M3 56h38" stroke="#d3dbe4" stroke-width="1.5"/>
+<rect x="3" y="72" width="38" height="4" fill="#2bff9a"/>
+<rect x="18" y="86" width="8" height="5" fill="#0b1f3a"/>
+<rect x="5" y="90" width="34" height="32" rx="7" fill="#eef2f6" stroke="#9fb0c2" stroke-width="1.5"/>
+<rect x="5" y="97" width="34" height="4" fill="#2bff9a"/>
+<rect x="8" y="111" width="28" height="8" rx="2.5" fill="#1d3352"/>
+</symbol>
+<linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060f24"/><stop offset="1" stop-color="#1a3263"/></linearGradient>
+<linearGradient id="ngls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5a86"/><stop offset="1" stop-color="#5d7fae"/></linearGradient>
+<pattern id="pvp" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="38" height="22" fill="#1c3a6e"/><rect x="38" width="2" height="22" fill="#4a7bd0"/></pattern>
+</defs>
+</svg>
+
+<header class="nav" id="nav">
+<div class="nin">
+<a class="brand" href="#product"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f1f3b" stroke="#2bff9a" stroke-width="1.5"/><path d="M18 6 10 18h6l-2 8 8-12h-6z" fill="#2bff9a"/></svg><span>eLogistics-X</span></a>
+<nav class="ms" id="ms" aria-label="Sections">
+<a href="#product">Product</a><a href="#partners">Partners</a><a href="#leadership">Responsible leadership</a>
+</nav>
+</div>
+<div class="pnav" id="pnav" aria-label="Product milestones">
+<a href="#p1"><b>1</b><span>Smart Cockpit</span></a><i class="sep"></i>
+<a href="#p2"><b>2</b><span>Modular Charging</span></a><i class="sep"></i>
+<a href="#p3"><b>3</b><span>Green Hub</span></a>
+</div>
+<div class="bar"><i id="pbar"></i></div>
+</header>
+
+<main>
+<section id="product">
+<div class="phead"><div class="wrap">
+<p class="kick">Global Leadership Challenge 2026 · Student concept for Schwarz Group</p>
+<h1>Carriers won't buy e-trucks without reliable charging. <span>With eLogistics-X, charging becomes reliable.</span></h1>
+<div class="smap">
+<div class="lyr g dl"><span class="lay-g">Digital layer</span>
+<ul><li class="full"><a href="#p1"><span class="sn">1</span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><div><b>Smart Cockpit</b><span>one booking platform</span></div></a></li>
+<li><a href="#p1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Mobile app</b><span>for the driver</span></div></a></li>
+<li><a href="#p1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>Control Tower</b><span>for Schwarz Logistics</span></div></a></li></ul></div>
+<div class="sar g a1" aria-hidden="true"><svg viewBox="0 0 56 24"><path d="M2 12h46M40 4l9 8-9 8"/></svg></div>
+<div class="slv g s1"><span class="sk">Coordination</span><p class="pq"><i>Problem</i>Carriers can't count on an available charger when their legal break starts</p><p class="sv">Every truck gets a booked charging slot that fits its break, rebooked live when plans change</p></div>
+<div class="lyr b pi"><span class="lay-b">Physical infrastructure</span>
+<ul><li><a href="#p2"><span class="sn">2</span><span class="ic b"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Modular Highway Charging</b><span>S to XL</span></div></a></li>
+<li><a href="#p3"><span class="sn">3</span><span class="ic b"><svg viewBox="0 0 24 24"><path d="M3 21V10h18v11M3 10l3-5h12l3 5M8 21v-6h8v6"/></svg></span><div><b>Green Logistics Hub</b><span>solar + grid</span></div></a></li>
+<li class="fu full"><a href="#p3"><span class="ic a"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><div><b>Battery swap</b><span>future option</span></div></a></li></ul></div>
+<div class="sar b a2" aria-hidden="true"><svg viewBox="0 0 56 24"><path d="M2 12h46M40 4l9 8-9 8"/></svg></div>
+<div class="slv b s2"><span class="sk">Charging capacity</span><p class="pq"><i>Problem</i>Nobody builds chargers before there are e-trucks to use them</p><p class="sv">Schwarz builds first on its own sites and routes, and fills the chargers with its own freight from day one</p></div>
+<p class="res">Reliable charging → carriers switch to e-trucks → chargers are used → more get built: <b>the chicken-and-egg deadlock breaks</b></p>
+</div>
+</div></div>
+
+<div id="journey">
+<svg id="rmap" aria-hidden="true"></svg>
+<svg id="road" aria-hidden="true">
+<path id="rE" fill="none" stroke="#2a4166" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="rA" fill="none" stroke="#0b1830" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="rL" fill="none" stroke="none"/>
+<path id="rR" fill="none" stroke="#e9f0f8" stroke-opacity=".28" stroke-dasharray="12 14" stroke-linecap="butt"/>
+<path id="rP" fill="none" stroke="#2bff9a" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="rLab"></g>
+<g id="rM"></g>
+<g id="trk"><use id="trkU" href="#tTop" x="-15" y="-42" width="30" height="85"/></g>
+</svg>
+
+<div class="cap" id="start"><div class="in"><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Hamburg · <span style="display:inline;color:inherit;font-size:inherit" data-j="dep">05:00</span> departure</b><span>Battery 95 % · 2 stops booked</span></div></div></div>
+
+<section class="stop wide" id="p1" data-side="r" aria-labelledby="p1h">
+<div class="in">
+<div class="whead">
+<h2 id="p1h"><span class="num">1</span>Smart Cockpit</h2>
+</div>
+<div class="aud"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>For the driver · mobile app</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>For Schwarz Logistics · Control Tower</span></div>
+<div class="cock">
+<div class="phone" aria-label="Mobile app on a phone, example data">
+<div class="pscr">
+<div class="psb"><span id="phT">05:00</span><svg viewBox="0 0 34 12" aria-hidden="true"><g fill="#e9f0f8"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/></g><rect x="17" y="1.5" width="14" height="9" rx="2.5" fill="none" stroke="#e9f0f8" stroke-width="1.2"/><rect x="18.5" y="3" width="9" height="6" rx="1.3" fill="#e9f0f8"/><rect x="31.5" y="4.5" width="1.5" height="3" rx=".7" fill="#e9f0f8"/></svg></div>
+<div class="pap"><span class="plogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#04220f"/></svg></span><div><b>Smart Cockpit</b><span>Driver · TRK-024</span></div><span class="xd">Example data</span></div>
+<div class="pmap" id="phMapW"><svg id="phMap" viewBox="0 0 120 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="toast" id="phToast" aria-live="polite"></div><div class="plm" id="phDone" hidden></div></div>
+<div class="prog2"><div class="ptrack"><i id="phFill"></i><span id="phDots"></span></div><div class="plab"><span>Hamburg</span><span data-j="km">800 km</span><span>München</span></div></div>
+<div class="pst">
+<div><small>Battery</small><b id="phSoc">95 %</b><span class="sbb"><i id="phSocB"></i></span><span id="phRng"></span></div>
+<div><small id="phBrL">Break in</small><b id="phBr"></b><span id="phBrS"></span></div>
+<div><small>ETA</small><b id="phEta"></b><span id="phWin"></span></div>
+</div>
+<div class="pnext" id="phNext"></div>
+<div class="pqa" aria-hidden="true">
+<span><i><svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4z"/></svg></i>Navigate</span>
+<span><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6M13 13l2 2-2 2"/></svg></i>Rebook slot</span>
+<span><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>Call dispatch</span>
+<span><i><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg></i>Report issue</span>
+</div>
+</div>
+</div>
+<div class="lnk" aria-hidden="true"><svg viewBox="0 0 72 40"><path d="M2 14H70M70 26H2" stroke="#2bff9a" stroke-width="2.5" stroke-dasharray="6 6" class="flow" fill="none"/><path d="M62 8l8 6-8 6M10 20l-8 6 8 6" fill="none" stroke="#2bff9a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>same<br>booking</small></div>
+<span class="aud tw-aud" style="display:none;margin:0"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>For Schwarz Logistics · Control Tower</span></span>
+<div class="tower" id="tower" aria-label="Control Tower dashboard, example data">
+<div class="tbar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span><b>Smart Cockpit · Control Tower</b><span class="org">Schwarz Logistics Solutions</span><span class="xd">Example data</span><span class="live" id="twClock">05:00</span></div>
+<div class="tbody">
+<div class="tmap"><svg id="twMap" viewBox="0 0 422 558" aria-hidden="true"></svg><span class="tml"><b>23</b> trucks live · <span style="color:#2bff9a">●</span> TRK-024</span></div>
+<div class="tside">
+<div class="tpanel"><h4>Charging points <span>live</span></h4><div id="twBays"></div>
+<div class="blg"><span><i style="border:1.5px solid #2a4166"></i>Available</span><span><i style="background:#2bff9a;color:#04220f">C</i>Charging</span><span><i style="background:#6f8cff;color:#050c1a">R</i>Reserved</span><span><i style="background:#ff5a5f;color:#1a0306">F</i>Fault</span><span><i style="box-shadow:0 0 0 2px #fff"></i>TRK-024</span></div></div>
+<div class="tpanel"><h4>Alerts <span>auto-handled</span></h4><ol class="alerts" id="twAlerts" aria-live="polite"></ol></div>
+</div>
+</div>
+<div class="tkpi" id="twKpi"></div>
+<p class="tfoot">Runs on STACKIT, operated by Schwarz Digits</p>
+</div>
+</div>
+<div class="sync"><span class="chip g"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Same booking, live in both views</span></div>
+<div class="wt" role="group" aria-label="Driver walkthrough, Hamburg to München">
+<div class="wth"><b>Walk the trip · Hamburg → München</b><span class="xd">Example data</span></div>
+<ol class="wsteps" id="wsteps"></ol>
+<div class="wctl">
+<button type="button" id="wPrev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="pri" id="wPlay"></button>
+<button type="button" id="wNext" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" id="wSpd" aria-label="Speed 1 times">1×</button>
+<input type="range" id="wScrub" min="0" max="750" step="1" value="0" aria-label="Trip time">
+<time id="wTime">05:00</time>
+</div>
+<p class="fine">EU rules: 4.5 h driving, then a 45-min break; 9 h a day. So the ≈ <span data-j="km">800 km</span> trip uses a driver handover at the hub.</p>
+</div>
+<ul class="hl row">
+<li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6M13 13l2 2-2 2"/></svg></span>Book &amp; rebook live</li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Breaks = charging time</li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>Predictive maintenance</li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>One view of the network</li>
+</ul>
+</div>
+</section>
+
+<section class="stop alt" id="p2" data-side="l" aria-labelledby="p2h">
+<div class="in">
+<figure class="vis">
+<div class="ill" id="chIll" data-k="cd">
+<svg viewBox="0 0 1600 900" aria-hidden="true">
+<rect width="1600" height="900" fill="url(#nsky)"/>
+<path d="M0 560Q300 520 640 546T1300 536T1600 552V660H0z" fill="#0f1e38"/>
+<rect y="650" width="1600" height="250" fill="#0a1426"/>
+<path d="M0 860H1600" stroke="#e9f0f8" stroke-opacity=".4" stroke-width="8" stroke-dasharray="60 40"/>
+<g><rect x="16" y="470" width="110" height="84" rx="4" fill="#13233b" stroke="#2d4468" stroke-width="2"/><rect x="16" y="560" width="110" height="90" rx="4" fill="#13233b" stroke="#2d4468" stroke-width="2"/><path d="M30 490h50M30 500h50M30 580h50M30 590h50" stroke="#2d4468" stroke-width="3"/><path d="M104 480l-10 16h8l-4 14 12-18h-8z" fill="#2bff9a"/><path d="M104 572l-10 16h8l-4 14 12-18h-8z" fill="#2bff9a"/><text x="71" y="455" text-anchor="middle" font-size="20" fill="#95a7be">Power modules</text></g>
+<path d="M160 250l20-22h860l-20 22z" fill="url(#pvp)"/>
+<rect x="172" y="286" width="16" height="366" fill="#1d2e48"/>
+<rect x="996" y="286" width="16" height="366" fill="#1d2e48"/>
+<rect x="140" y="250" width="900" height="42" rx="6" fill="#0e1b30" stroke="#24395a" stroke-width="2"/>
+<rect x="140" y="288" width="900" height="6" fill="#2bff9a"/>
+<path d="M150 296h880" stroke="#2bff9a" stroke-opacity=".18" stroke-width="22"/>
+<text x="590" y="278" text-anchor="middle" fill="#fff" font-size="21" font-weight="600">Modular highway station · A7</text>
+<path d="M470 294v18M590 294v18" stroke="#33445e" stroke-width="3"/>
+<rect x="420" y="310" width="220" height="50" rx="8" fill="#2bff9a"/>
+<text x="530" y="343" text-anchor="middle" fill="#04220f" font-size="22" font-weight="700">Reserved · TRK-024</text>
+<rect x="240" y="652" width="600" height="14" rx="4" fill="#2bff9a" opacity=".8"/>
+<use href="#tSide" x="240" y="490" width="540" height="186"/>
+<rect x="820" y="470" width="56" height="182" rx="8" fill="#13233b" stroke="#3a5a86" stroke-width="2"/>
+<rect x="830" y="488" width="36" height="28" rx="3" fill="#2bff9a" opacity=".8"/>
+<rect x="830" y="526" width="36" height="6" rx="3" fill="#2bff9a" class="pulse"/>
+<path d="M822 580C790 650 690 640 662 560" fill="none" stroke="#9fb0c2" stroke-width="7" stroke-linecap="round"/>
+<rect x="930" y="500" width="48" height="152" rx="8" fill="#13233b" stroke="#3a5a86" stroke-width="2"/>
+<rect x="938" y="516" width="32" height="24" rx="3" fill="#0b1830"/>
+<circle cx="954" cy="556" r="5" fill="#2bff9a"/>
+<rect x="1070" y="350" width="520" height="38" fill="#0e1b30"/>
+<rect x="1070" y="384" width="520" height="5" fill="#2bff9a"/>
+<text x="1330" y="376" text-anchor="middle" fill="#fff" font-size="22" font-weight="600">Driver lounge</text>
+<rect x="1080" y="389" width="500" height="263" fill="#13233b" stroke="#24395a" stroke-width="2"/>
+<rect x="1100" y="410" width="460" height="222" fill="url(#ngls)"/>
+<path d="M1215 410v222M1330 410v222M1445 410v222" stroke="#24395a" stroke-width="4"/>
+<rect x="1110" y="452" width="92" height="6" fill="#0e1b30"/>
+<rect x="1114" y="428" width="18" height="24" fill="#2bff9a"/><rect x="1136" y="434" width="18" height="18" fill="#0b1f3a"/><rect x="1158" y="426" width="18" height="26" fill="#ffb547"/><rect x="1180" y="432" width="18" height="20" fill="#2bff9a"/>
+<rect x="1400" y="545" width="150" height="87" fill="#1d3150" stroke="#24395a" stroke-width="2"/>
+<rect x="1430" y="502" width="40" height="43" rx="4" fill="#0e1b30"/>
+<rect x="1440" y="520" width="20" height="4" fill="#2bff9a"/>
+<rect x="1240" y="562" width="120" height="9" rx="3" fill="#0e1b30"/>
+<rect x="1296" y="571" width="8" height="61" fill="#0e1b30"/>
+<rect x="1190" y="586" width="44" height="8" rx="3" fill="#0e1b30"/>
+<rect x="1208" y="594" width="7" height="38" fill="#0e1b30"/>
+<path d="M1196 590v-56q0-34 30-34t30 34v18h-28v38z" fill="#0b1f3a"/>
+<rect x="1196" y="556" width="60" height="7" fill="#2bff9a"/>
+<circle cx="1226" cy="484" r="21" fill="#d9a77f"/>
+<path d="M1205 480q2-24 22-24t21 20q-12-8-43 4z" fill="#3a2a20"/>
+<path d="M1248 540q22 6 34 -8" fill="none" stroke="#0b1f3a" stroke-width="14" stroke-linecap="round"/>
+<rect x="1278" y="532" width="18" height="22" rx="3" fill="#fff" stroke="#0e1b30" stroke-width="2"/>
+<path class="steam" d="M1283 524q-6-8 0-16" fill="none" stroke="#c9d6e6" stroke-width="3" stroke-linecap="round"/>
+<path class="steam" d="M1292 524q-6-8 0-16" fill="none" stroke="#c9d6e6" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="cd">
+<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1a2b45" stroke-width="9"/><circle id="cdO" cx="60" cy="60" r="52" fill="none" stroke="#6f8cff" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73 326.73"/><circle cx="60" cy="60" r="38" fill="none" stroke="#1a2b45" stroke-width="9"/><circle id="cdI" cx="60" cy="60" r="38" fill="none" stroke="#2bff9a" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.76 238.76" stroke-dashoffset="136"/></svg>
+<div><b>Legal break left</b><strong id="cdT">45:00</strong><span>Battery <em id="cdB">43%</em> → 93%</span><span class="st" id="cdS">Bay 3 · 400 kW</span></div>
+</div>
+<div class="lng"><b>Driver lounge</b><span>Coffee &amp; meal deals</span></div>
+</div>
+<figcaption>Break and charging on one clock. Countdown sped up · example data.</figcaption>
+<div class="cfg">
+<div class="cfh"><b id="cfgT">M · 4 bays</b>
+<div class="seg" id="cfgSeg" role="group" aria-label="Station size"><button type="button" data-n="2" aria-pressed="false">S</button><button type="button" data-n="4" aria-pressed="true">M</button><button type="button" data-n="6" aria-pressed="false">L</button><button type="button" data-n="10" aria-pressed="false">XL</button></div></div>
+<svg id="plan" viewBox="0 0 1000 230" role="img" aria-label="Top-down plan of the selected station size"></svg>
+</div>
+</figure>
+<div class="txt">
+<h2 id="p2h"><span class="num b">2</span>Modular Highway Charging</h2>
+<ul class="hl">
+<li><span class="ic b"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span>Charging in the legal break</li>
+<li><span class="ic b"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><path d="M17.25 14v6.5M14 17.25h6.5"/></svg></span>S → XL, grows with demand</li>
+<li><span class="ic b"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.5 6 6"/></svg></span>Open to every carrier</li>
+<li><span class="ic b"><svg viewBox="0 0 24 24"><path d="M7 3v5M17 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v3"/></svg></span>Universal chargers, any operator</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="stop" id="p3" data-side="r" aria-labelledby="p3h">
+<div class="in">
+<figure class="vis">
+<div class="ill" id="hubIll" data-k="hub">
+<svg viewBox="0 0 1600 1000" aria-hidden="true">
+<rect width="1600" height="1000" fill="#08111f"/>
+<rect width="1600" height="118" fill="#0c2219"/>
+<g id="trees"></g>
+<rect y="868" width="1600" height="92" fill="#111d30"/>
+<path d="M0 914H1600" stroke="#e9f0f8" stroke-opacity=".4" stroke-width="5" stroke-dasharray="40 30"/>
+<rect x="200" y="620" width="1060" height="248" fill="#0d1829"/>
+<rect x="230" y="130" width="980" height="490" fill="#13223a" stroke="#2a4166" stroke-width="4"/>
+<g id="pv"></g>
+<g id="docks"></g>
+<rect x="1425" y="470" width="90" height="90" rx="6" fill="#13233b" stroke="#2d4468" stroke-width="2"/>
+<path d="M1476 488l-16 26h12l-6 22 18-28h-12z" fill="#ffb547"/>
+<path d="M1180 300H1252V700H607V664M1252 700H1284M1425 515H1252" fill="none" stroke="#2bff9a" stroke-opacity=".2" stroke-width="18" stroke-linejoin="round"/>
+<path d="M1180 300H1252V700H607V664M1252 700H1284M1425 515H1252" fill="none" stroke="#2bff9a" stroke-width="5" stroke-linejoin="round" class="flow"/>
+<g>
+<rect x="1284" y="636" width="100" height="222" rx="8" fill="#0b1830" stroke="#2bff9a" stroke-width="3"/>
+<text x="1334" y="664" text-anchor="middle" font-size="18" font-weight="600" fill="#2bff9a">Charging</text>
+<rect x="1296" y="676" width="12" height="22" rx="2" fill="#13233b" stroke="#3a5a86" stroke-width="2"/><circle cx="1302" cy="684" r="3" fill="#2bff9a"/>
+<use href="#tTop" x="1316" y="690" width="52" height="147"/>
+<rect x="1392" y="636" width="96" height="222" rx="8" fill="#0b1830" stroke="#6f8cff" stroke-width="3"/>
+<text x="1440" y="664" text-anchor="middle" font-size="18" font-weight="600" fill="#a9b8ff">Service</text>
+<use href="#tTop" x="1414" y="690" width="52" height="147"/>
+<g transform="translate(1440 760)"><circle r="22" fill="#0b1830" stroke="#6f8cff" stroke-width="3"/><path d="M6 -10a8 8 0 0 0-10.8 10.8L-12 7.6-7.6 12-.8 5.2A8 8 0 0 0 10 -5.6l-5 5-4.6-1-1-4.6z" fill="none" stroke="#a9b8ff" stroke-width="3" stroke-linejoin="round"/></g>
+<rect x="1496" y="636" width="94" height="222" rx="8" fill="none" stroke="#ffb547" stroke-width="3" stroke-dasharray="10 8" opacity=".8"/>
+<text x="1543" y="664" text-anchor="middle" font-size="18" font-weight="600" fill="#ffd08a">Swap</text>
+<g class="swap"><rect x="1511" y="700" width="64" height="40" rx="5" fill="#0b1830" stroke="#ffb547" stroke-width="2.5"/><g fill="#ffb547"><rect x="1518" y="707" width="12" height="26" rx="2"/><rect x="1536" y="707" width="12" height="26" rx="2"/><rect x="1554" y="707" width="12" height="26" rx="2" opacity=".35"/></g></g>
+<rect x="1505" y="812" width="76" height="28" rx="14" fill="#ffb547" fill-opacity=".2"/><text x="1543" y="832" text-anchor="middle" font-size="16" font-weight="700" fill="#ffd08a">FUTURE</text>
+</g>
+<g font-size="22" font-weight="600" text-anchor="middle">
+<rect x="960" y="64" width="250" height="40" rx="20" fill="#0b1830" stroke="#2a4166"/><text x="1085" y="91" fill="#fff">Rooftop solar</text>
+<rect x="1410" y="574" width="120" height="40" rx="20" fill="#0b1830" stroke="#2a4166"/><text x="1470" y="601" fill="#fff">Grid</text>
+<rect x="440" y="812" width="220" height="40" rx="20" fill="#2bff9a"/><text x="550" y="839" fill="#04220f">Charge at the dock</text>
+</g>
+</svg>
+<div class="prog">
+<div class="ph"><b>Pallets</b><span id="gP">0 / 33</span></div><div class="pb"><i id="gB"></i></div>
+<div class="ph"><b>Truck battery</b><span id="eP">45%</span></div><div class="pb g"><i id="eB"></i></div>
+<p id="hS">Dock 3 · charging while loading</p>
+</div>
+</div>
+<figcaption>Green Logistics Hub, example site in the Würzburg area</figcaption>
+</figure>
+<div class="txt">
+<h2 id="p3h"><span class="num b">3</span>Green Logistics Hub</h2>
+<ul class="hl">
+<li><span class="ic b"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 1.5v.5M17 6h1M6 6h1M4 21l2-9h12l2 9zM5 16.5h14M10 12l-1 9M14 12l1 9"/></svg></span>Rooftop solar + grid power</li>
+<li><span class="ic b"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/><path d="M7.5 9 6 11.5h3L7.5 14"/></svg></span>Charge while loading</li>
+<li><span class="ic b"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Service bay for booked repairs</li>
+<li class="fu"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>Battery swap · possible next step <span class="tip"><button type="button" aria-describedby="swTip" aria-label="About battery swap">i</button><span role="tooltip" id="swTip">Providers such as CATL and Swaptopus are early stage, and the first truck swap hubs are planned in the UK in 2027</span></span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<div class="cap end" id="end"><div class="in"><span class="pin"><svg viewBox="0 0 24 24"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M9 20v-6h6v6"/></svg></span><div><b>München · <span style="display:inline;color:inherit;font-size:inherit" data-j="arr">17:30</span> · delivered</b><span>In window · 2 charging stops · 1 booked service · 0 min waiting</span></div></div></div>
+</div>
+</section>
+
+<section class="band alt" id="partners">
+<div class="wrap">
+<p class="kick">Partners</p>
+<h2>Everyone wins because trust is built into the design</h2>
+<div class="pwrap">
+<svg id="pwire" aria-hidden="true"></svg>
+<button type="button" class="lead" id="leadBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="povl"></button>
+<div class="pgrid" id="pgrid"></div>
+</div>
+<p class="pnote">Click a card for details. "To be won" and "to explore" partners are not confirmed.</p>
+</div>
+</section>
+
+<section class="band" id="leadership">
+<div class="wrap">
+<p class="kick">Responsible leadership</p>
+<h2>Schwarz leads responsibly by sharing control, not holding it, thus building trust</h2>
+<ol id="princ"></ol>
+<div class="fdn" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="fw">
+<div><svg id="fly" viewBox="0 0 760 470" role="img"></svg></div>
+<div><h3>How we will measure success</h3><div id="kpis"></div></div>
+</div>
+</div>
+</section>
+
+<section class="closeb" id="close">
+<div class="hin">
+<div class="chead">
+<div><p class="kick">Summary</p><h2>Charging becomes a service. E-trucks become the easy choice.</h2></div>
+</div>
+<div class="sumv" id="sumV"></div>
+<p class="sumf">5 partner groups · led by Schwarz, governed together</p>
+</div>
+</section>
+</main>
+
+<div class="povl" id="povl" hidden role="dialog" aria-modal="true" aria-labelledby="pdT">
+<div class="pdlg" id="pdlg"></div>
+<button type="button" class="pnv p" id="pPrev" aria-label="Previous partner group">‹</button>
+<button type="button" class="pnv n" id="pNext" aria-label="Next partner group">›</button>
+</div>
+
+<footer><div>
+<p>Team: Bhaskar Agarwal, Johnny Bonk, Garrendir Kaur Shanna, Jasmin Schwerdtle.</p>
+<p>Student concept for the Global Leadership Challenge 2026, Schwarz Group challenge. Not an official Schwarz Group page.</p>
+<p>Routes, times, sites and dashboard figures are example data. Partner names marked "to be won" or "to explore" are potential partners, not confirmed relationships.</p>
+</div></footer>
+
+<script src="js/geo.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/product.js"></script>
+<script src="js/glance.js"></script>
+<script src="js/eco.js"></script>
+<script src="js/leadership.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
